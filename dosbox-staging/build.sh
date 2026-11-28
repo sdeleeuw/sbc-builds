@@ -2,7 +2,7 @@
 set -e
 
 NAME=dosbox-staging
-VERSION=0.83.0
+VERSION=0.83.1
 ARCH=$(uname -m)
 
 # bundled libraries (missing or too old in Debian)

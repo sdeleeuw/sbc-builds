@@ -2,7 +2,7 @@
 set -e
 
 NAME=dolphin
-VERSION=2609a
+VERSION=2609b
 ARCH=$(uname -m)
 
 # clean up previous build

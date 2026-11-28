@@ -37,6 +37,7 @@ RUN apt-get -y install \
   libpng-dev \
   libsqlite3-dev \
   libvorbis-dev \
+  libzip-dev \
   libzstd-dev \
   zlib1g-dev
 

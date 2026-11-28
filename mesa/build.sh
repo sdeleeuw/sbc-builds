@@ -2,7 +2,9 @@
 set -e
 
 NAME=mesa
-VERSION=26.2.5
+# stay on 26.2.x: mesa 26.3 needs wayland-protocols >= 1.49 and
+# wayland-scanner >= 1.24, Debian 13 has 1.44 and 1.23
+VERSION=26.2.8
 
 # download sources
 test -e ${NAME}-${VERSION}.tar.xz || \

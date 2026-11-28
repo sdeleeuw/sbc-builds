@@ -2,7 +2,7 @@
 set -e
 
 NAME=thextech
-VERSION=1.7.4
+VERSION=1.7.4.1
 ARCH=$(uname -m)
 
 # download sources

@@ -36,6 +36,12 @@ tar xf ${DILLO_TARBALL}
   sudo make install
 )
 
+# use full paths in the menu entry
+sudo sed -i \
+  -e "s|^Exec=dillo |Exec=${INSTALL_PREFIX}/bin/dillo |" \
+  -e "s|^Icon=dillo$|Icon=${INSTALL_PREFIX}/share/icons/hicolor/128x128/apps/dillo.png|" \
+  ${INSTALL_PREFIX}/share/applications/dillo.desktop
+
 # create binary package
 
 sudo mv ${INSTALL_PREFIX}/bin/dillo ${INSTALL_PREFIX}/bin/dillo.real

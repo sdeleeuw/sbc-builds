@@ -83,6 +83,13 @@ WORKDIR /build
 Identical everywhere except `TAG=<name>-build` (lowercase). Copy from another package
 and change only the tag; keep it executable.
 
+Always build the image through `./env.sh -b`: it uses the package's `TAG`, which is
+not always derivable from the directory name (Docker tags must be lowercase, and
+UZDoom builds as `uvdoom-build`, vkQuake as `vkquake-build`, Commander-Genius as
+`commander-genius-build`). When a manual `docker build` is unavoidable (e.g. a
+separate `--platform linux/arm64` test tag), read the tag from `env.sh`
+(`TAG=$(sed -n 's/^TAG=//p' env.sh)`) instead of lowercasing the directory name.
+
 ### build.sh
 
 `#!/bin/sh`, `set -e`, variables at the top, short lowercase `# step` comments:

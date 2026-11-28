@@ -2,7 +2,7 @@
 set -e
 
 NAME=eduke32
-VERSION=20260807-10669-ec5824db8
+VERSION=20261126-10673-0baaeaab4
 
 # download sources
 test -e ${NAME}_src_${VERSION}.tar.xz || \

@@ -19,6 +19,11 @@ rm -rf ${NAME}-${VERSION}
 # extract tarball
 tar xzf ${NAME}-${VERSION}.tar.gz
 
+# backport upstream PR #18436: segfault on Wayland when GLES 2 is requested
+# in a GLES3-only build (the menu does this too); it landed three days
+# after the v1.22.2 tag
+patch -d ${NAME}-${VERSION} -p1 < patches/fix-wayland-gles2-segfault.patch
+
 # configure (OpenGL ES instead of desktop GL, no X11)
 cd ${NAME}-${VERSION}
 ./configure \

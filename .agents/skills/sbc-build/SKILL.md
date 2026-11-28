@@ -453,8 +453,14 @@ Caveats:
 3. Check every patch and `sed` still applies and is still needed
    (`patch -p1 --dry-run`). Drop it when upstream fixed the problem
    (Commander-Genius 3.6 no longer needs the GCC 14 `TTF_Font` patch).
-4. Version schemes can change (TheXTech 1.3.7.x was followed by 1.7.4).
-5. Older packages may lack `ARCH`, install and package steps, or still use an Ubuntu
+4. **When the newest release outgrows Debian 13**, take the newest release of the
+   last series that still builds against Debian's libraries, rather than building
+   system libraries yourself. Write the reason as a short comment above `VERSION=`.
+   Mesa 26.3 needs wayland-protocols ≥ 1.49 (Debian: 1.44). Meson's wrap fallback
+   fetches it, but its XML then needs wayland-scanner ≥ 1.24 (Debian: 1.23), and
+   that failure only shows near the end of the build. So mesa stays on 26.2.x.
+5. Version schemes can change (TheXTech 1.3.7.x was followed by 1.7.4).
+6. Older packages may lack `ARCH`, install and package steps, or still use an Ubuntu
    Dockerfile. Bump first and mention it; modernise only when the user agrees
    (retroarch moved to Debian 13 that way, thextech got its binary package).
 
@@ -466,7 +472,10 @@ and munt (`libmt32emu_*`), the newest pre-release for vpinball, the GitLab API f
 Commander-Genius, `archive.mesa3d.org`, `dillo-browser.org/release/`, and
 dukeworld's `synthesis/latest/` for eduke32. Mark bundled libraries that are
 deliberately pinned to the version upstream tests with (dosbox-staging's vcpkg
-baseline, vkQuake's Vulkan SDK) as pinned, not as outdated.
+baseline, vkQuake's Vulkan SDK) as pinned, not as outdated. A package held back to
+an older series because of Debian 13 (see the comment in its `build.sh`, e.g. mesa
+26.2.x) is compared with the newest release of that series; mention the newer
+series in one line.
 
 ## Host resources
 

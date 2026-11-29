@@ -447,6 +447,37 @@ Caveats:
 - If upstream publishes an official aarch64 binary, compare the file list of the
   package with it (`tar tzf ... | sort | diff`).
 
+## Unattended long builds (pi harness only)
+
+This section applies **only when the agent runs in pi** (the usual harness on the
+build host). Other harnesses (e.g. Claude Code) notify the agent when a background
+task exits; there, just start the build in the background and wait for the callback
+— skip this section.
+
+Pi has no such callback: the agent only acts on a user turn, and a tool call lasts
+minutes. A long build never reports back by itself, and editing the running build
+script mid-run is already forbidden. The proven pattern (used to build all 16
+packages in the repo in one overnight run):
+
+- A driver script (started with `nohup`) that loops over the packages: build the
+  image (tag from `env.sh`, never from the directory name), run `build.sh` in a
+  `docker run --rm` with `timeout`, write short status lines to a status file in
+  `/tmp` and per-package logs alongside it, and chain the next phase with
+  `while ! grep -q "<DONE>" <statusfile>; do sleep 60; done` — the chain survives
+  without the agent.
+- The agent reports from the status file on the user's next message, so tell the
+  user up front that a message gets a fresh status.
+- To get a report without the user asking, run pi inside tmux and start
+  `scripts/watch-build.sh <statusfile> <done-pattern> <tmux-target>`: it waits for
+  the done line and `tmux send-keys` a prompt into the pi pane. A cron job can do
+  the same every 15 minutes to check that a build is still alive. When pi runs as
+  an RPC subprocess instead, an external client can send a `prompt` record
+  (pi docs, `rpc.md`).
+- Cleanup after each package: remove the extracted source dir and prune the build
+cache, but never with a generic `find -maxdepth 1 -type d`: packages can have repo
+subdirs (`retroarch/patches/` would be deleted). Remove the exact extracted
+  directory, or skip the cleanup.
+
 ## Bumping a version
 
 1. Diff the build files between the old and new release (`CMakeLists.txt`,

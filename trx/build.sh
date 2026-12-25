@@ -2,7 +2,7 @@
 set -e
 
 NAME=trx
-VERSION=1.12
+VERSION=1.13
 ARCH=$(uname -m)
 
 # shipped assets of the combined release (not part of the source tarball,

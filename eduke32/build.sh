@@ -2,7 +2,7 @@
 set -e
 
 NAME=eduke32
-VERSION=20261126-10673-0baaeaab4
+VERSION=20261211-10676-1ca05156a
 ARCH=$(uname -m)
 
 # download sources

@@ -2,7 +2,7 @@
 set -e
 
 NAME=ppsspp
-VERSION=1.20.4
+VERSION=2.0.2
 ARCH=$(uname -m)
 
 # clean up previous build
@@ -38,10 +38,10 @@ fi
 mkdir -p "${NAME}-${VERSION}/build"
 cd "${NAME}-${VERSION}/build"
 
-# SKIP_INSTALL_ALL keeps the bundled freetype and zlib from installing
-# their headers and static libraries into /opt/ppsspp
+# USING_GLES2 without USING_EGL: SDL3 creates the OpenGL ES context, on Wayland
+# as well as KMSDRM (the separate EGL code is not needed)
 cmake --install-prefix /opt/ppsspp \
-  -D SKIP_INSTALL_ALL=on \
+  -D USING_GLES2=on \
   -D USING_X11_VULKAN=off \
   ..
 

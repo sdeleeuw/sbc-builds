@@ -17,23 +17,19 @@ RUN useradd --uid 1000 --comment "Build" --shell /bin/bash --create-home build \
 # basic build environment
 RUN apt-get -y install build-essential cmake pkgconf
 
-# SDL2 library
-RUN apt-get -y install libsdl2-dev libsdl2-ttf-dev
-
-# FFmpeg library
-RUN apt-get -y install libavcodec-dev libavdevice-dev libavfilter-dev libavformat-dev \
-      libavutil-dev libpostproc-dev libswresample-dev libswscale-dev
+# SDL3 library
+RUN apt-get -y install libsdl3-dev libsdl3-ttf-dev
 
 # other dependencies
 RUN apt-get -y install \
   libcurl4-openssl-dev \
-  libfontconfig1-dev \
-  libgl-dev \
-  libglew-dev \
-  libglvnd-dev \
-  libsnappy-dev \
-  libvulkan-dev \
-  libzip-dev
+  libegl-dev \
+  libfontconfig-dev \
+  libfribidi-dev \
+  libgles-dev \
+  libpng-dev \
+  libwayland-dev \
+  zlib1g-dev
 
 USER build
 WORKDIR /build

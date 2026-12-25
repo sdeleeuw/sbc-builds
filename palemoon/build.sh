@@ -2,7 +2,7 @@
 set -e
 
 NAME=palemoon
-VERSION=35.0.3
+VERSION=35.1.1
 ARCH=$(uname -m)
 
 # clean up previous build

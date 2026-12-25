@@ -18,8 +18,8 @@ RUN useradd --uid 1000 --comment "Build" --shell /bin/bash --create-home build \
 RUN apt-get -y install build-essential cmake pkgconf
 
 # FFmpeg library
-RUN apt-get -y install ffmpeg libavcodec-dev libavdevice-dev libavfilter-dev \
-  libavformat-dev libavutil-dev libpostproc-dev libswresample-dev libswscale-dev
+RUN apt-get -y install libavcodec-dev libavformat-dev libavutil-dev \
+  libswresample-dev libswscale-dev
 
 # other dependencies
 RUN apt-get -y install \
@@ -37,8 +37,6 @@ RUN apt-get -y install \
   libevdev-dev \
   # SDL
   libsdl3-dev \
-  # FMT
-  libfmt-dev \
   # glslang
   glslang-dev \
   glslang-tools \
@@ -82,14 +80,6 @@ RUN apt-get -y install \
   # mgba
   ## libmgba-dev \
   ## Newer MGBA versions are currently broken with Dolphin
-  # systemd
-  libsystemd-dev \
-  # gtest
-  libgtest-dev \
-  # ALSA
-  libasound2-dev \
-  # PulseAudio
-  libpulse-dev \
   # LLVM
   llvm-dev \
   # BlueZ

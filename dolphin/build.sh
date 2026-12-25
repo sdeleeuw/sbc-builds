@@ -2,7 +2,7 @@
 set -e
 
 NAME=dolphin
-VERSION=2609b
+VERSION=2612
 ARCH=$(uname -m)
 
 # clean up previous build
@@ -46,7 +46,12 @@ fi
 mkdir -p "${NAME}-${VERSION}/build"
 cd "${NAME}-${VERSION}/build"
 
-cmake --install-prefix=/opt/dolphin ..
+# use the bundled fmt: 2612 uses a date format that Debian's fmt 10.1 does not
+# support (upstream still accepts fmt >= 10.1)
+cmake --install-prefix=/opt/dolphin \
+  -D ENABLE_TESTS=off \
+  -D USE_SYSTEM_FMT=off \
+  ..
 
 # compile
 make -j $(nproc)

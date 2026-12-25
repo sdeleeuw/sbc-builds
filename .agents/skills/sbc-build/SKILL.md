@@ -504,10 +504,16 @@ subdirs (`retroarch/patches/` would be deleted). Remove the exact extracted
 
 ## Checking for new versions
 
+**Stable releases only** (the user's rule): no alpha, beta, RC or other pre-releases,
+neither as a bump nor as a suggestion in the overview. Check the `prerelease` flag on
+GitHub and skip `-rc`/`-beta` tags (Pale Moon: only `_Release` tags, not `_RC`).
+vpinball publishes pre-releases almost daily (10.9.0-*); it stays on its current
+10.8.1 build until a newer version is released as stable.
+
 When asked for an overview, compare each `VERSION=` (and bundled `*_VERSION=`) with
 upstream: GitHub `releases/latest` for most packages, tags for dolphin (no releases)
-and munt (`libmt32emu_*`), the newest pre-release for vpinball, the GitLab API for
-Commander-Genius, `archive.mesa3d.org`, `dillo-browser.org/release/`, and
+and munt (`libmt32emu_*`), the GitLab API for Commander-Genius,
+`archive.mesa3d.org`, `dillo-browser.org/release/`, and
 dukeworld's `synthesis/latest/` for eduke32. Mark bundled libraries that are
 deliberately pinned to the version upstream tests with (dosbox-staging's vcpkg
 baseline, vkQuake's Vulkan SDK) as pinned, not as outdated. A package held back to

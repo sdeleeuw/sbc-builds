@@ -24,7 +24,6 @@ RUN apt-get -y install libsdl2-dev
 RUN apt-get -y install \
   libasound2-dev \
   libdbus-1-dev \
-  libglib2.0-dev \
   libvpx-dev
 
 USER build

@@ -2,7 +2,7 @@
 set -e
 
 NAME=UZDoom
-VERSION=5.0.3
+VERSION=5.0.4
 ARCH=$(uname -m)
 
 # download sources
@@ -19,16 +19,23 @@ rm -rf ${NAME}-${VERSION}
 # extract tarball
 tar xzf ${NAME}-${VERSION}.tar.gz
 
+# add a missing include: CMakeLists.txt uses cmake_push_check_state() without
+# loading the module that defines it (upstream commit 2fdf86a4a, not fixed yet)
+sed -i 's/^include( CheckSourceCompiles )$/&\ninclude( CMakePushCheckState )/' \
+  ${NAME}-${VERSION}/CMakeLists.txt
+
 # setup
 mkdir ${NAME}-${VERSION}/build
 cd ${NAME}-${VERSION}/build
 
 # SHARE_DIR defaults to /usr/share, set it to the install prefix so the
 # engine finds uzdoom.pk3 and the other resources in /opt/UZDoom/share
+# (build type Release: since 5.0.4 RelWithDebInfo no longer sets NDEBUG, which
+# would enable the asserts)
 cmake \
   -DCMAKE_INSTALL_PREFIX=/opt/UZDoom \
   -DCMAKE_CXX_FLAGS='-DSHARE_DIR=\"/opt/UZDoom/share\"' \
-  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
   -G Ninja \
   ..

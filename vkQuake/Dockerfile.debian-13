@@ -23,6 +23,7 @@ RUN apt-get -y install libsdl2-dev
 # other dependencies
 RUN apt-get -y install \
   glslang-tools \
+  libcurl4-openssl-dev \
   libflac-dev \
   libmpg123-dev \
   libogg-dev \

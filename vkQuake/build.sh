@@ -2,7 +2,7 @@
 set -e
 
 NAME=vkQuake
-VERSION=1.37.0
+VERSION=1.38.0
 ARCH=$(uname -m)
 
 # bundled libraries (too old in Debian: vkQuake needs Vulkan >= 1.4.341 and

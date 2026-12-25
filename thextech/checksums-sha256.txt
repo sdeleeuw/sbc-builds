@@ -1,2 +1,2 @@
-0e140a409e9fa940c94d474a02f3570830645d8bbcfaf90f36e35bdc553e820a  thextech-1.7.4.1.tar.gz
-4d95dbb1dd0e8d13d725aa4e38f6e8dc46d9238a8a6e814e6c4c70a153a3f443  thextech-game-smbx-1.3-v1.7.4.1.deb
+88b76b82acd787f6916425c81c87c159ab8009112b471ab15047ffd80d52cfc6  thextech-1.7.4.3.tar.gz
+d1bc88fc9e0f9abe6147435954ffeced83bd8c79a965ecbcd835aa888966f343  thextech-game-smbx-1.3-v1.7.4.3.deb
